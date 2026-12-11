@@ -33,6 +33,10 @@ export const POSTER = {
 
 export const POSTER_ACTIVE = POSTER.enabled;
 
+// Mobile pop-up shown on a visitor's first landing. Off removes it on every
+// screen; the desktop banner is unaffected. Set back to true to restore it.
+export const MOBILE_POPUP = false;
+
 // Scoped to the poster id so each campaign is dismissed independently.
 const POSTER_KEY = `ath_poster_${POSTER.id}_dismissed`;
 
@@ -121,7 +125,7 @@ function StandardAnnouncement({ onDismiss }) {
 
   // Lock background scroll while the mobile popup is showing
   useEffect(() => {
-    if (!dismissed && isMobile) {
+    if (MOBILE_POPUP && !dismissed && isMobile) {
       document.body.style.overflow = 'hidden';
       return () => { document.body.style.overflow = ''; };
     }
@@ -156,6 +160,7 @@ function StandardAnnouncement({ onDismiss }) {
       </div>
 
       {/* Announcement pop-up — mobile only */}
+      {MOBILE_POPUP && (
       <div
         className="ann-popup-overlay"
         role="dialog"
@@ -179,6 +184,7 @@ function StandardAnnouncement({ onDismiss }) {
           <button className="btn-ghost light ann-popup-btn" onClick={dismiss}>Got It</button>
         </div>
       </div>
+      )}
     </>
   );
 }
