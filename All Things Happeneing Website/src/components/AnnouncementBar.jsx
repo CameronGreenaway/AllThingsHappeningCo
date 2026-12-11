@@ -37,6 +37,10 @@ export const POSTER_ACTIVE = POSTER.enabled;
 // screen; the desktop banner is unaffected. Set back to true to restore it.
 export const MOBILE_POPUP = false;
 
+// Desktop top banner and its scroll-in tab. Off removes both; the nav
+// stops reserving space for them (Layout.jsx reads this flag too).
+export const DESKTOP_BANNER = false;
+
 // Scoped to the poster id so each campaign is dismissed independently.
 const POSTER_KEY = `ath_poster_${POSTER.id}_dismissed`;
 
@@ -141,6 +145,7 @@ function StandardAnnouncement({ onDismiss }) {
 
   return (
     <>
+      {DESKTOP_BANNER && (<>
       {/* Full bar — shown at top of page (desktop/tablet) */}
       <div className={`ann-bar${folded ? ' folded' : ''}`}>
         <p>
@@ -158,6 +163,7 @@ function StandardAnnouncement({ onDismiss }) {
         <span className="ann-tab-dot" />
         Summer 2026 Bookings Open
       </div>
+      </>)}
 
       {/* Announcement pop-up — mobile only */}
       {MOBILE_POPUP && (
